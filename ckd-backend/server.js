@@ -104,6 +104,15 @@ app.use("/api/patients", patientRouter);
 app.use("/api/doctors",  doctorRouter);
 app.use("/api/ckd",      ckdRouter);
 
+// ── 6.5 Root Route ───────────────────────────────────────────────────────────
+app.get("/", (req, res) => {
+  res.json({
+    status: "success",
+    message: "CKD Backend is Running",
+    node: "active",
+    flask: `http://localhost:${FLASK_PORT}`
+  });
+});
 // ── 7. Start ──────────────────────────────────────────────────────────────────
 app.listen(PORT, () => {
   console.log(`🚀 Node  server → http://localhost:${PORT}`);
